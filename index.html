@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyForge — Flashcards, Spaced Repetition & Quiz Trainer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">StudyForge</div>
+          <div class="brand-sub">Flashcards & SM-2</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="decks" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
+          <span>Decks</span>
+          <span class="nav-badge" id="nav-due-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="study" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Study Mode</span>
+        </button>
+        <button class="nav-item" data-view="quiz" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Quiz Trainer</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.09 1.24.51 1.51 1H21a2 2 0 1 1 0 4h-.09c-.27.49-.85.91-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="summary-chip">
+          <div class="chip-label">Cards Reviewed Today</div>
+          <div class="chip-val" id="sidebar-reviewed">0</div>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="page-title">Your Decks</h1>
+          <p class="page-subtitle" id="page-subtitle">Master any subject with SM-2 spaced repetition and quick quizzes.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="new-deck-btn" type="button">+ New Deck</button>
+        </div>
+      </header>
+
+      <!-- View: Decks -->
+      <section class="view active" id="view-decks">
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">Total Decks</div>
+            <div class="kpi-value" id="kpi-decks">0</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Total Cards</div>
+            <div class="kpi-value" id="kpi-cards">0</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Due Today</div>
+            <div class="kpi-value text-accent" id="kpi-due">0</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Mastered Cards</div>
+            <div class="kpi-value text-done" id="kpi-mastered">0</div>
+          </div>
+        </div>
+
+        <div id="decks-grid" class="decks-grid"></div>
+      </section>
+
+      <!-- View: Study Mode -->
+      <section class="view" id="view-study">
+        <div class="study-topbar card">
+          <select id="study-deck-select" aria-label="Select deck to study"></select>
+          <span class="pill" id="study-remaining">0 due</span>
+        </div>
+
+        <div id="study-stage" class="study-stage">
+          <div class="flashcard-scene" id="flashcard-scene" title="Click to flip (or press Space)">
+            <div class="flashcard" id="flashcard">
+              <div class="face front">
+                <span class="face-label">QUESTION</span>
+                <div class="face-text" id="card-front">Select a deck to begin studying.</div>
+                <span class="face-hint">Click card or press <kbd>Space</kbd> to flip</span>
+              </div>
+              <div class="face back">
+                <span class="face-label">ANSWER</span>
+                <div class="face-text" id="card-back"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="rate-bar" class="rate-bar" hidden>
+            <button class="rate-btn rate-again" data-rate="1" type="button">Again<span id="int-1">1m</span></button>
+            <button class="rate-btn rate-hard" data-rate="2" type="button">Hard<span id="int-2">12h</span></button>
+            <button class="rate-btn rate-good" data-rate="3" type="button">Good<span id="int-3">1d</span></button>
+            <button class="rate-btn rate-easy" data-rate="4" type="button">Easy<span id="int-4">4d</span></button>
+          </div>
+
+          <div id="study-done" class="card empty-state" hidden>
+            <h3>All caught up!</h3>
+            <p>You've reviewed every due card in this deck.</p>
+            <button class="btn btn-secondary btn-sm" id="practice-all-btn" type="button">Practice All Cards Anyway</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Quiz Trainer -->
+      <section class="view" id="view-quiz">
+        <div class="study-topbar card">
+          <select id="quiz-deck-select" aria-label="Select deck for quiz"></select>
+          <button class="btn btn-primary btn-sm" id="start-quiz-btn" type="button">Start / Restart Quiz</button>
+        </div>
+
+        <div id="quiz-box" class="card quiz-box">
+          <div class="quiz-empty">Choose a deck and click <strong>Start / Restart Quiz</strong> to test yourself.</div>
+        </div>
+      </section>
+
+      <!-- View: Settings -->
+      <section class="view" id="view-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <h3 class="card-title">Local Data & Backup</h3>
+            <p class="card-desc">All decks, flashcards, and SM-2 scheduling intervals live in <code>localStorage</code>.</p>
+            <div class="data-actions">
+              <button class="btn btn-secondary" id="export-json-btn" type="button">Export JSON Backup</button>
+              <label class="btn btn-secondary file-btn">
+                Import JSON
+                <input type="file" id="import-json-input" accept=".json,application/json" hidden />
+              </label>
+              <button class="btn btn-secondary" id="load-sample-btn" type="button">Load Sample Decks</button>
+              <button class="btn btn-danger" id="clear-all-btn" type="button">Clear All Data</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">How SM-2 Scheduling Works</h3>
+            <ul class="tips-list">
+              <li><strong>Again:</strong> Resets card interval so you review it right away.</li>
+              <li><strong>Hard / Good / Easy:</strong> Increases interval using the card's ease factor.</li>
+              <li>Cards with intervals of <strong>7+ days</strong> count as <em>Mastered</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Deck / Card Manager Modal -->
+  <div class="modal-backdrop" id="deck-modal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="deck-modal-title">
+      <div class="modal-header">
+        <h2 id="deck-modal-title">New Deck</h2>
+        <button class="icon-btn" id="deck-modal-close" type="button">×</button>
+      </div>
+      <form id="deck-form" class="form-stack">
+        <input type="hidden" id="deck-id" />
+        <div class="form-row">
+          <label class="field" style="grid-column: span 2;">
+            <span>Deck Title *</span>
+            <input type="text" id="deck-title" required maxlength="60" placeholder="e.g. JavaScript Fundamentals" />
+          </label>
+          <label class="field">
+            <span>Icon</span>
+            <input type="text" id="deck-emoji" maxlength="4" value="📘" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Description</span>
+          <input type="text" id="deck-desc" maxlength="120" placeholder="Short description..." />
+        </label>
+        <div class="modal-footer">
+          <button class="btn btn-danger btn-sm" id="deck-delete-btn" type="button" hidden>Delete Deck</button>
+          <div class="modal-footer-right">
+            <button class="btn btn-ghost btn-sm" id="deck-cancel-btn" type="button">Cancel</button>
+            <button class="btn btn-primary btn-sm" type="submit">Save Deck</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="cards-manager" style="margin-top: 18px;" hidden>
+        <div class="card-header-row">
+          <h3 class="card-title">Cards in Deck</h3>
+        </div>
+        <form id="add-card-form" class="add-card-row">
+          <input type="text" id="new-front" placeholder="Front (question)" required />
+          <input type="text" id="new-back" placeholder="Back (answer)" required />
+          <button class="btn btn-primary btn-sm" type="submit">Add</button>
+        </form>
+        <div id="deck-cards-list" class="deck-cards-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
